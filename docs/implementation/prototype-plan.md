@@ -21,6 +21,26 @@ These are small-to-medium tabular datasets that fit TabICLv2’s sweet spot, are
 - Public, downloadable with `sklearn` / `openml` / `huggingface_hub` in a few lines.
 - Cover the exact use cases from the docs (churn, credit/risk).
 
+## eBay-Related Options: Predicting Interest in Types of Goods
+
+Public eBay datasets are more limited (many are scraped listings or commercial) but usable for marketplace-style interest/demand prediction. Treat a **listing** or **category snapshot** as the entity grain.
+
+| Option | Source | Approx. Size | Potential Target | Notes |
+|--------|--------|--------------|------------------|-------|
+| **eBay Product Listings (sample)** | Kaggle (PromptCloud / various) | 30k+ sample | Sold / high watchers / competitive auction | Product features (category, price, condition, seller rating) → interest proxy. |
+| **eBay 2023-2024 Transactions** | Kaggle (to6kokukata) | ~53k products | Demand / sell-through | Listing + transaction info for popular items. |
+| **UCI Shill Bidding** | UCI / OpenML-style | ~6k | Shill vs normal (or interest proxy) | Auction features; smaller, clean. |
+| **Online Auctions (book datasets)** | Kaggle / modelingonlineauctions.com | Small per category | Closing price / competitiveness | Cartier, Xbox, etc. — good for auction dynamics. |
+| **eBay Germany Used Cars** | Kaggle | ~50k | Price or sell probability | Cleaned vehicle listings. |
+
+**How it maps to the architecture**:
+- Entity = listing or product category.
+- Features = category, price band, condition, seller metrics, timing, item specifics.
+- Target = binary “high interest” (e.g. sold within window, >N watchers, competitive bids) or regression on sold quantity / price.
+- Still fully compatible with TabICLv2 on a single table after light aggregation.
+
+These are secondary to the clean OpenML churn/credit sets for a first prototype, but excellent for a second iteration focused on marketplace demand.
+
 ## Simplified Architecture for V0 Prototype
 
 1. **Data loading** — Download via OpenML or Hugging Face datasets.
@@ -39,6 +59,7 @@ No LLM orchestrator, no multi-table Rel, no FAISS yet. Pure TFM + optional GBDT 
 - [ ] Requirements: `tabicl`, `scikit-learn`, `openml`, `lightgbm`, `pandas`.
 - [ ] Evaluation: AUC, log-loss, calibration (ECE or reliability diagram).
 - [ ] Later: add a second dataset, simple feature importance comparison, and a tiny MCP-style prediction spec stub.
+- [ ] Optional: experiment with an eBay listing dataset for demand/interest prediction.
 
 ## How to Get the Data Quickly
 
