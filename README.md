@@ -59,6 +59,7 @@ These amendments are reflected in the updated documents below.
 | 05 | [TabICLv2 vs. TabPFN-3.5: Technical & Benchmark Comparison](docs/05-tabiclv2-vs-tabpfn-3-5-comparison.md) | Deep dive into architectures, late-2026 head-to-head benchmark win rates, clinical calibration caveats (`softmax_temperature`), VRAM/throughput, and licensing. |
 | 06 | [Hybrid LLM + TFM Production Blueprint](docs/06-hybrid-llm-tfm-production-blueprint.md) | Six-layer reference architecture, adaptive model routing table, serving patterns (batch & KV-cache online), validation gates, and production anti-patterns. |
 | 07 | [Implementation Notes & Code Patterns](docs/07-implementation-notes.md) | Concrete SQL point-in-time feature patterns, TabICLv2 / TabPFN usage snippets, MCP tool schema sketch, and monitoring checklist. |
+| 08 | [Case Study: AI Agent Deletes Production Database](docs/08-ai-agent-deleted-production-database.md) | April 2026 incident: Cursor + Claude Opus 4.6 deleted PocketOS production DB and backups on Railway in 9 seconds. Summary, agent confession, and systemic lessons on agent safety and blast radius. |
 
 ---
 
@@ -95,7 +96,8 @@ predictive-ai-docs/
     ├── 04-licensing-and-oss-alternatives.md
     ├── 05-tabiclv2-vs-tabpfn-3-5-comparison.md
     ├── 06-hybrid-llm-tfm-production-blueprint.md
-    └── 07-implementation-notes.md
+    ├── 07-implementation-notes.md
+    └── 08-ai-agent-deleted-production-database.md
 ```
 
 License: Documentation is provided under MIT. Model weights and code follow their respective licenses (see doc 04).
