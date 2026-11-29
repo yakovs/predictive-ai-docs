@@ -41,6 +41,27 @@ Public eBay datasets are more limited (many are scraped listings or commercial) 
 
 These are secondary to the clean OpenML churn/credit sets for a first prototype, but excellent for a second iteration focused on marketplace demand.
 
+## Amazon Product Datasets: Predicting Interest in Types of Goods
+
+Amazon data is richer and more widely available than eBay for product-level interest prediction. Most public sets center on reviews + metadata; pure sales volume is rarer. Entity grain = product (ASIN).
+
+| Option | Source | Approx. Size | Potential Target | Notes |
+|--------|--------|--------------|------------------|-------|
+| **Amazon Products 2023 (1.4M)** | Kaggle (asaniczka) | 1.4M products | High rating / best-seller proxy / review volume | Product metadata, prices, ratings; sample down for TabICLv2. |
+| **Amazon Reviews + Metadata (McAuley)** | Stanford SNAP / UCSD | Millions of reviews | Purchase / high rating / category interest | Classic research dataset; per-category 5-core subsets available. |
+| **Amazon Commerce Reviews** | OpenML | Medium | Review sentiment or product attributes | Already in OpenML ecosystem. |
+| **Synthetic Amazon Catalog + Interactions** | Kaggle (recent multi-file) | ~20k SKUs + interactions | Affinity / abandonment / next-item | Multi-table (catalog, baskets, sessions); good for later relational step. |
+| **Amazon Food Reviews** | Hugging Face / Kaggle | ~500k reviews | Rating prediction | Clean, popular, text + tabular. |
+| **Amazon Best-Sellers sample** | Hugging Face / Datahive | ~2.7k products + 256k reviews | Popularity / rating | Smaller, ready for quick experiments. |
+
+**How it maps to the architecture**:
+- Entity = product (ASIN) or category.
+- Features = category, price, brand, review count, average rating, text-derived features (optional).
+- Target = binary “high interest” (best-seller, high review volume, high rating) or regression on rating / estimated demand.
+- Compatible with TabICLv2 after sampling to <100k rows. Text columns can be handled natively or via simple embeddings later.
+
+Amazon sets are stronger than eBay for a marketplace interest prototype because of richer public metadata and review signals. Still secondary to the clean OpenML churn sets for the absolute first demo.
+
 ## Simplified Architecture for V0 Prototype
 
 1. **Data loading** — Download via OpenML or Hugging Face datasets.
@@ -59,7 +80,7 @@ No LLM orchestrator, no multi-table Rel, no FAISS yet. Pure TFM + optional GBDT 
 - [ ] Requirements: `tabicl`, `scikit-learn`, `openml`, `lightgbm`, `pandas`.
 - [ ] Evaluation: AUC, log-loss, calibration (ECE or reliability diagram).
 - [ ] Later: add a second dataset, simple feature importance comparison, and a tiny MCP-style prediction spec stub.
-- [ ] Optional: experiment with an eBay listing dataset for demand/interest prediction.
+- [ ] Optional: experiment with an eBay or Amazon product dataset for demand/interest prediction.
 
 ## How to Get the Data Quickly
 
